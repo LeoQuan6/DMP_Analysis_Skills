@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows BSOD Dump Analysis"
+  short_description: "Analyze Windows BSOD .dmp files and identify likely root causes."
+  default_prompt: "Use $windows-bsod-dump-analysis to analyze this Windows blue screen .dmp file and report the evidence-backed root cause."
