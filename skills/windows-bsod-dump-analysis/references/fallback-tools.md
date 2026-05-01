@@ -2,25 +2,38 @@
 
 ## Decision Order
 
-1. Prefer Microsoft Debugging Tools for Windows.
-   - Use WinDbg, CDB, or KD for kernel-mode BSOD dumps.
-   - If the user can install tools, ask them to install Debugging Tools for Windows from the Windows SDK or install WinDbg, then rerun the analysis.
+1. Prefer the bundled self-contained analyzer when the user requires skill-only analysis.
+   - Run `scripts/analyze-bsod-contained.ps1` first. It uses the bundled `assets/bluescreenview/bluescreenview-x64.zip`, verifies its SHA256 hash, exports BlueScreenView reports, and creates a triage report.
+   - No installation and no internet are required after the skill is copied.
 
-2. Use command-line or exportable fallback reports.
-   - BlueScreenView can read a single minidump and export text/CSV/HTML/XML. Treat its "Caused By Driver" as a clue, not proof.
+2. Prefer Microsoft Debugging Tools for Windows when deeper evidence is allowed and tools already exist.
+   - Use WinDbg, CDB, or KD for kernel-mode BSOD dumps.
+   - If the user already has a portable copy of an installed Debugging Tools directory, place it under the project as `tools/debuggers/x64/` or pass `-DebuggerPath` directly to `collect-bsod-evidence.ps1`.
+
+3. Use other command-line or exportable fallback reports.
+   - BlueScreenView can read a single minidump and export text/CSV/HTML/XML. The bundled portable copy is the default self-contained tool. Treat its "Caused By Driver" as a clue, not proof.
    - WhoCrashed can generate readable reports. The home edition is UI-oriented; professional command-line options can analyze a file or directory.
    - DumpChk can validate and summarize a dump, but it is not a root-cause analyzer. It is also included with Debugging Tools for Windows.
 
-3. Use online analysis only with explicit user approval.
+4. Use online analysis only with explicit user approval.
    - OSR Online historically provided instant crash dump analysis and currently presents paid/expert crash analysis options. Uploading dumps is a privacy decision, not an agent default.
    - Online output is still usually `!analyze -v`-style triage and must be judged with the same evidence rubric.
 
-4. Use Visual Studio only for the right dump type.
+5. Use Visual Studio only for the right dump type.
    - Visual Studio is useful for user-mode application dumps and managed/native process dumps.
    - For kernel-mode dumps, Visual Studio documentation points to Debugging Tools for Windows/WDK support; do not rely on it as the primary BSOD analyzer.
 
-5. Do not use generic binary parsing as a substitute.
+6. Do not use generic binary parsing as a substitute.
    - Minidump headers can reveal stream lists, modules, threads, and bugcheck data in some cases, but reliable Windows kernel root-cause analysis requires debugger semantics, symbols, and extension commands.
+
+## Bundling Policy
+
+Do not bundle Microsoft debugger binaries directly inside the skill. The skill is self-contained by bundling BlueScreenView, not WinDbg. Use one of these supported paths:
+
+- Run bundled BlueScreenView for offline triage.
+- Detect and use tools already installed with Windows SDK/WDK/WinDbg for optional deeper analysis.
+- Use a project-local copy that the user intentionally placed under `tools/debuggers/`.
+- Use exported reports from other tools when available.
 
 ## Practical Fallback Commands
 

@@ -1,0 +1,15 @@
+# Crash dumps and analysis outputs can contain private memory or machine data.
+*.dmp
+*.mdmp
+*.hdmp
+*.cab
+*-bsod-analysis-*/
+analysis-output/
+
+# Symbol caches and downloaded/installable debugger tooling should stay local.
+Symbols/
+symbols/
+tools/debuggers/
+tools/Debugging Tools for Windows*/
+*.pdb
+winsdksetup.exe

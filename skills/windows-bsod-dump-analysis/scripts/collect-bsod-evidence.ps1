@@ -48,13 +48,31 @@ function Resolve-Debugger {
 
     $roots = @($env:ProgramFiles, ${env:ProgramFiles(x86)}) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
     $relativePaths = @(
+        "tools\debuggers\x64\cdb.exe",
+        "tools\debuggers\x86\cdb.exe",
+        "tools\Debugging Tools for Windows (x64)\cdb.exe",
+        "tools\Debugging Tools for Windows (x86)\cdb.exe",
+        "debuggers\x64\cdb.exe",
+        "debuggers\x86\cdb.exe",
         "Windows Kits\10\Debuggers\x64\cdb.exe",
         "Windows Kits\10\Debuggers\x86\cdb.exe",
+        "Windows Kits\11\Debuggers\x64\cdb.exe",
+        "Windows Kits\11\Debuggers\x86\cdb.exe",
+        "tools\debuggers\x64\kd.exe",
+        "tools\debuggers\x86\kd.exe",
+        "tools\Debugging Tools for Windows (x64)\kd.exe",
+        "tools\Debugging Tools for Windows (x86)\kd.exe",
+        "debuggers\x64\kd.exe",
+        "debuggers\x86\kd.exe",
         "Windows Kits\10\Debuggers\x64\kd.exe",
-        "Windows Kits\10\Debuggers\x86\kd.exe"
+        "Windows Kits\10\Debuggers\x86\kd.exe",
+        "Windows Kits\11\Debuggers\x64\kd.exe",
+        "Windows Kits\11\Debuggers\x86\kd.exe"
     )
 
-    foreach ($root in $roots) {
+    $searchRoots = @((Get-Location).Path, $PSScriptRoot) + $roots
+
+    foreach ($root in ($searchRoots | Where-Object { $_ } | Select-Object -Unique)) {
         foreach ($relative in $relativePaths) {
             $candidate = Join-Path $root $relative
             if (Test-Path -LiteralPath $candidate) {
