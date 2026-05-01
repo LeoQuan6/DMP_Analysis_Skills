@@ -3,8 +3,9 @@
 ## Decision Order
 
 1. Prefer the bundled self-contained analyzer when the user requires skill-only analysis.
-   - Run `scripts/analyze-bsod-contained.ps1` first. It uses the bundled `assets/bluescreenview/bluescreenview-x64.zip`, verifies its SHA256 hash, exports BlueScreenView reports, and creates a triage report.
+   - Run `scripts/analyze_bsod_contained.py` first. It uses the bundled `assets/bluescreenview/bluescreenview-x64.zip`, verifies its SHA256 hash, exports BlueScreenView reports, and creates a triage report.
    - No installation and no internet are required after the skill is copied.
+   - BlueScreenView's executable manifest requests administrator privileges, so the agent or terminal must be elevated.
 
 2. Prefer Microsoft Debugging Tools for Windows when deeper evidence is allowed and tools already exist.
    - Use WinDbg, CDB, or KD for kernel-mode BSOD dumps.

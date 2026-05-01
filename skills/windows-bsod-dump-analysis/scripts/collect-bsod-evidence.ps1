@@ -204,10 +204,7 @@ else {
     @"
 Windows Debugging Tools were not found.
 
-Install "Debugging Tools for Windows" from the Windows SDK, or provide -DebuggerPath pointing to cdb.exe or kd.exe.
-Expected common locations:
-- C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe
-- C:\Program Files\Windows Kits\10\Debuggers\x64\cdb.exe
+Use scripts/analyze_bsod_contained.py for the bundled offline triage path, or provide -DebuggerPath pointing to an existing cdb.exe or kd.exe for deeper analysis.
 "@ | Out-File -LiteralPath $debuggerStatusPath -Encoding UTF8
 }
 

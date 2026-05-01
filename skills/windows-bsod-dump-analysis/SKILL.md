@@ -23,10 +23,11 @@ Only analyze dumps the user intentionally provides. Do not scan `C:\Windows\Mini
    - Use the bundled portable BlueScreenView ZIP and the self-contained wrapper:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/analyze-bsod-contained.ps1 -DumpPath <dump.dmp> -OutputDirectory <analysis-dir>
+python <skill>\scripts\analyze_bsod_contained.py --dump <dump.dmp> --output <analysis-dir>
 ```
 
-   - This mode requires no WinDbg install and no internet. It can extract bugcheck fields, probable driver, crash address, and exported BlueScreenView reports.
+   - This mode uses Python standard library plus the bundled ZIP. It requires no WinDbg install and no internet.
+   - The bundled BlueScreenView executable requests administrator privileges. Run the agent or terminal as Administrator for this path.
    - Treat this as triage-grade evidence. It can often identify a likely driver, but it cannot run kernel debugger extensions, load public symbols, or decode WHEA/IRP/pool state like WinDbg.
 
 3. Generate debugger and host artifacts.
@@ -81,7 +82,7 @@ cdb.exe -z <dump.dmp> -y "srv*C:\Symbols*https://msdl.microsoft.com/download/sym
 
 Load only the reference needed for the current task:
 
-- `scripts/analyze-bsod-contained.ps1`: default self-contained analysis using the bundled BlueScreenView ZIP.
+- `scripts/analyze_bsod_contained.py`: default self-contained analysis using the bundled BlueScreenView ZIP and Python standard library.
 - `assets/bluescreenview/bluescreenview-x64.zip`: unmodified NirSoft BlueScreenView v1.55 x64 portable package. License permits free redistribution if all files are included without modification.
 - `references/windbg-triage.md`: optional command guide when WinDbg/CDB/KD already exists.
 - `references/fallback-tools.md`: limits and interpretation rules for non-WinDbg analysis.

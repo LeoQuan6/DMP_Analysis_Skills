@@ -13,3 +13,7 @@ tools/debuggers/
 tools/Debugging Tools for Windows*/
 *.pdb
 winsdksetup.exe
+
+# Python runtime artifacts.
+__pycache__/
+*.pyc
